@@ -9,84 +9,228 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--deep:#0A4D46;--teal:#0E7C6F;--mint:#3CC4B0;--ink:#10211F;--slate:#566B68;--mist:#F2F6F5;--line:#DBE5E3}
+:root{--deep:#0A4D46;--deeper:#073A35;--teal:#0E7C6F;--mint:#3CC4B0;--coral:#FF6F59;--coral-dk:#E2533E;--coral-bg:#FFF0EC;--ink:#10211F;--slate:#566B68;--mist:#F2F6F5;--line:#DBE5E3}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3,.word{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.015em}
 a{color:var(--teal)}
-header{padding:18px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
-.logo svg{width:44px;height:44px;flex:none}
-.word{font-size:26px;font-weight:700}.word span{color:var(--teal)}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
-.btn:hover{background:var(--deep)}
-.btn.light{background:var(--mint);color:var(--deep)}.btn.light:hover{background:#fff}
-.hero{background:var(--deep);color:#fff;padding:72px 0 80px}
-.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;max-width:16ch}
-.hero p{font-size:clamp(18px,2vw,20px);max-width:58ch;color:#d5ebe7;margin:0 0 28px}
-.hero .tag{color:var(--mint);font-weight:600;margin-bottom:14px;font-size:16px}
-section{padding:64px 0}
-h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0 0 14px;color:var(--deep)}
-.lead{font-size:19px;color:var(--slate);max-width:62ch;margin:0 0 32px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
-.card h3{margin:0 0 8px;font-size:20px;color:var(--deep)}
-.card p{margin:0;color:var(--slate)}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mist);color:var(--teal);font-weight:700;margin-bottom:12px}
+.logo svg{width:42px;height:42px;flex:none}
+.word{font-size:25px;font-weight:700}.word span{color:var(--teal)}
+nav{display:flex;align-items:center;gap:26px}
+nav a.link{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a.link:hover{color:var(--teal)}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;font-size:16px;border:0;transition:background .15s}
+.btn:hover{background:var(--coral-dk)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#11685E 0,transparent 60%),var(--deep);color:#fff;padding:72px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:20px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,111,89,.25)}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.05;margin:0 0 20px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:clamp(18px,2vw,20px);color:#d5ebe7;margin:0 0 30px;max-width:54ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+/* sample report card */
+.report{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.28);padding:22px;font-size:14.5px;transform:rotate(1.2deg)}
+.report .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.report .top b{font-family:"Inter Tight",sans-serif;font-size:17px;color:var(--deep)}
+.report .top span{color:var(--slate);font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--coral-bg);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.total span{color:var(--slate)}
+.total b{font-family:"Inter Tight",sans-serif;font-size:24px;color:var(--coral-dk)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 2px;border-top:1px solid var(--line)}
+.row .who{font-weight:600}
+.row .why{grid-column:1/-1;color:var(--slate);font-size:13px}
+.tag{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;align-self:start}
+.tag.under{background:var(--coral-bg);color:var(--coral-dk)}
+.tag.ok{background:#E3F5F1;color:var(--teal)}
+.report .note{color:var(--slate);font-size:12px;margin-top:10px;text-align:right}
+/* sections */
+section{padding:80px 0}
+.eyebrow{color:var(--coral-dk);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin:0 0 14px;color:var(--deep)}
+.lead{font-size:19px;color:var(--slate);max-width:62ch;margin:0 0 40px}
 .alt{background:var(--mist)}
-ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:70ch}
-ul.ticks li{padding-left:34px;position:relative}
-ul.ticks li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
-.contact{background:var(--deep);color:#fff;text-align:center}
-.contact h2{color:#fff}.contact p{color:#d5ebe7;max-width:56ch;margin:0 auto 26px}
-.contact .mail{display:block;margin-top:16px;color:var(--mint)}
+/* facts strip */
+.facts{padding:0;background:var(--deeper);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 22px;border-left:1px solid rgba(255,255,255,.12)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:"Inter Tight",sans-serif;font-size:30px;color:var(--coral);line-height:1.1;margin-bottom:6px}
+.fact span{color:#cfe6e2;font-size:15px;line-height:1.45}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:16px}
+.step h3{margin:0 0 8px;font-size:21px;color:var(--deep)}
+.step p{margin:0;color:var(--slate)}
+/* checks grid */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.check{background:#fff;border-radius:14px;padding:20px 22px;border:1px solid var(--line)}
+.check h3{margin:0 0 4px;font-size:17px;color:var(--deep);display:flex;gap:10px;align-items:center}
+.check h3::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.check p{margin:0;color:var(--slate);font-size:15.5px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.who-list{display:grid;gap:16px}
+.who-item{border-left:4px solid var(--coral);padding:4px 0 4px 18px}
+.who-item h3{margin:0 0 4px;font-size:19px;color:var(--deep)}
+.who-item p{margin:0;color:var(--slate)}
+.quote{background:var(--deep);color:#fff;border-radius:18px;padding:34px}
+.quote p{font-size:20px;line-height:1.5;margin:0 0 16px;font-family:"Inter Tight",sans-serif}
+.quote span{color:var(--mint);font-weight:600}
+/* security */
+.secure{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.secure div{padding:4px 0}
+.secure h3{margin:0 0 6px;font-size:19px;color:var(--deep)}
+.secure p{margin:0;color:var(--slate)}
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--deep);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--coral-dk);font-size:24px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;color:var(--slate)}
+/* cta */
+.cta{background:radial-gradient(900px 400px at 15% 120%,#11685E 0,transparent 60%),var(--deep);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#d5ebe7;max-width:56ch;margin:0 auto 28px;font-size:19px}
+.cta .mail{display:block;margin-top:18px;color:var(--mint)}
 footer{padding:28px 0;color:var(--slate);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:560px){header .btn{padding:10px 14px;font-size:15px}.word{font-size:22px}.logo svg{width:38px;height:38px}}
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .report{transform:none}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact{border-top:1px solid rgba(255,255,255,.12)}
+  .steps{grid-template-columns:1fr}
+  nav a.link{display:none}
+}
+@media(max-width:520px){.facts .wrap{grid-template-columns:1fr}.fact{border-left:0}.word{font-size:22px}.logo svg{width:36px;height:36px}header .btn{padding:10px 14px;font-size:15px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="PayScope home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0A4D46"/><g transform="translate(-19.06 -3.54) scale(1.15)"><circle cx="65" cy="51" r="20.5" fill="none" stroke="#3CC4B0" stroke-width="11"/><path d="M80 66 L93 80" stroke="#3CC4B0" stroke-width="11" stroke-linecap="round"/><path d="M56.5 51.5 L62.5 57.5 L73.5 45.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="word">Pay<span>Scope</span></span></a>
-  <a class="btn" href="mailto:karen@payscope.com.au?subject=PayScope%3A%20register%20interest">Register interest</a>
+  <nav>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#checks">What it checks</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn" href="#register">Register interest</a>
+  </nav>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
-  <div class="tag">Coming soon · Payroll accuracy, in focus.</div>
-  <h1>Find underpayments before your staff do</h1>
-  <p>PayScope checks every shift in a pay run against the award and your enterprise agreement. It lists who has been underpaid or overpaid, with the clause it comes from and the dollar amount, so payroll can fix it before pay day.</p>
-  <a class="btn light" href="mailto:karen@payscope.com.au?subject=PayScope%3A%20register%20interest">Register your interest</a>
+  <div>
+    <div class="pill"><i></i>Coming soon</div>
+    <h1>Find underpayments <em>before your staff do</em></h1>
+    <p>PayScope checks every shift in your pay run against the award and your enterprise agreement. It shows who was underpaid, by how much, and the clause that says so, while there's still time to fix it.</p>
+    <div class="ctas">
+      <a class="btn" href="#register">Register your interest</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+  <div class="report" aria-label="Example of a PayScope result">
+    <div class="top"><b>Pay run check</b><span>Example only</span></div>
+    <div class="total"><span>Underpaid this pay run</span><b>$131.47</b></div>
+    <div class="row"><span class="who">Registered nurse, Sunday</span><span class="tag under">$62.04 under</span><span class="why">8 hours paid at 200%. The casual Sunday rate under the Nurses Award is 218.75%.</span></div>
+    <div class="row"><span class="who">Care worker, Christmas Day</span><span class="tag under">$41.66 under</span><span class="why">6 hours paid at 250%. The casual rate is 275%: the 250% plus the 25% casual loading.</span></div>
+    <div class="row"><span class="who">Part-time care worker, fortnight</span><span class="tag under">$27.77 under</span><span class="why">78 hours worked. The 2 hours over 76 were paid as ordinary time, not overtime.</span></div>
+    <div class="row"><span class="who">Cook, Saturday</span><span class="tag ok">Correct</span><span class="why">Weekend penalty applied correctly.</span></div>
+    <div class="note">Names and amounts are made up for this example.</div>
+  </div>
 </div></div>
 
-<section><div class="wrap">
-  <h2>How it works</h2>
-  <p class="lead">No new payroll system and no change to how your team works. PayScope reads the files you already have.</p>
-  <div class="cols">
-    <div class="card"><div class="num">1</div><h3>Drop in your pay run</h3><p>Use a pay export or timesheet from your payroll system as an Excel or CSV file.</p></div>
-    <div class="card"><div class="num">2</div><h3>Every shift is checked</h3><p>Base rates, penalty rates, overtime, public holidays, minimum engagements and allowances, under both the award and the agreement.</p></div>
-    <div class="card"><div class="num">3</div><h3>See what's owed</h3><p>Results by employee, with the reason and the clause for each finding, ready for payroll to review and correct.</p></div>
+<section class="facts" aria-label="Why it matters"><div class="wrap">
+  <div class="fact"><b>1 Jan 2025</b><span>Intentional underpayment of wages became a criminal offence in Australia.</span></div>
+  <div class="fact"><b>7 years</b><span>How long employers must keep pay and time records.</span></div>
+  <div class="fact"><b>1 July</b><span>Award rates go up every year, from the first full pay period on or after this date.</span></div>
+  <div class="fact"><b>Every shift</b><span>PayScope checks the whole pay run, so nothing relies on spot checks.</span></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Use the files you already have</h2>
+  <p class="lead">You don't need a new payroll system and your team doesn't need to change how it works. PayScope reads the exports your payroll system already produces.</p>
+  <div class="steps">
+    <div class="step"><h3>Upload your pay run</h3><p>Use a pay export or a timesheet export from your payroll or rostering system, as an Excel or CSV file. Humanforce timesheet exports are read as they come.</p></div>
+    <div class="step"><h3>Every shift is checked</h3><p>PayScope works out what each shift should have paid under the award and under your agreement, then uses whichever is better for the employee.</p></div>
+    <div class="step"><h3>See what's owed</h3><p>Results come by employee, with the dollar amount and the clause for each finding. Payroll can review them and correct them in the next pay run.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="checks"><div class="wrap">
+  <div class="eyebrow">What it checks</div>
+  <h2>The rules payroll systems get wrong</h2>
+  <p class="lead">Most underpayments aren't deliberate. They come from a pay rule set up slightly wrong, which then repeats every pay run until someone notices.</p>
+  <div class="checks">
+    <div class="check"><h3>Base rates</h3><p>Each person's rate against their classification, including the annual increase.</p></div>
+    <div class="check"><h3>Casual loading</h3><p>Whether the 25% is added or multiplied with penalties, as the award or agreement requires.</p></div>
+    <div class="check"><h3>Weekends</h3><p>Saturday and Sunday rates, including shifts that run past midnight.</p></div>
+    <div class="check"><h3>Public holidays</h3><p>Every state and territory's holidays are built in, and local show days can be added.</p></div>
+    <div class="check"><h3>Shift loadings</h3><p>Afternoon and night shifts, worked out from the actual start and finish times.</p></div>
+    <div class="check"><h3>Overtime</h3><p>Over 10 hours in a shift, over 76 hours a fortnight, and time worked outside the roster.</p></div>
+    <div class="check"><h3>Breaks between shifts</h3><p>Short gaps between shifts and double shifts that should attract overtime.</p></div>
+    <div class="check"><h3>Paid leave</h3><p>Leave hours counted towards the fortnight total, so overtime is worked out correctly.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <div class="eyebrow">Who it's for</div>
+    <h2>Made for the people who run payroll</h2>
+    <p class="lead" style="margin-bottom:28px">Aged care is ready first, with the Aged Care Award 2010 and the Nurses Award 2020 set up. PayScope can be set up for other industries and awards too.</p>
+    <div class="who-list">
+      <div class="who-item"><h3>Payroll teams</h3><p>Check the pay run before it's paid, and have the clause ready when a staff member asks.</p></div>
+      <div class="who-item"><h3>Business owners and managers</h3><p>Know what your exposure is, and fix it while it's small.</p></div>
+      <div class="who-item"><h3>Businesses with an enterprise agreement</h3><p>PayScope compares the agreement with the award rule by rule and shows where the award pays more.</p></div>
+    </div>
+  </div>
+  <div class="quote">
+    <p>"I built PayScope because I run payroll every fortnight, and I wanted a way to check every shift without working through spreadsheets by hand. It does the checking I was already doing, and shows its working."</p>
+    <span>Karen Dyer, founder</span>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2>Built for awards and enterprise agreements</h2>
-  <p class="lead">Where an agreement and an award both apply, PayScope compares them rule by rule and shows where the award pays more.</p>
-  <ul class="ticks">
-    <li>Can be set up for any industry: PayScope works from the award and agreement your business pays under.</li>
-    <li>Aged care is ready first, with the Aged Care Award 2010 and the Nurses Award 2020 already set up.</li>
-    <li>Rates change on the right date, including the first full pay period after each annual increase.</li>
-    <li>Public holidays for every state and territory are built in, and local show days can be added.</li>
-    <li>Every check is saved, stored securely in Australia and kept for 7 years, the same period employers must keep pay records. You can always show what was checked and when.</li>
-  </ul>
+  <div class="eyebrow">Your data</div>
+  <h2>Pay records kept safe</h2>
+  <p class="lead">Pay runs hold your staff's personal information, so PayScope is being built to look after it properly.</p>
+  <div class="secure">
+    <div><h3>Stored in Australia</h3><p>Your files and results will be held on Australian servers.</p></div>
+    <div><h3>Kept for 7 years</h3><p>Every check is saved for the same period employers must keep pay records, so you can always show what was checked and when.</p></div>
+    <div><h3>Only your team can see it</h3><p>Each business has its own login, and access is limited to the people you choose.</p></div>
+  </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
-  <h2>Coming soon</h2>
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">Questions</div>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details><summary>Does PayScope replace my payroll system?</summary><p>No. You keep paying staff the way you do now. PayScope checks the pay run your system produced and shows anything that looks wrong.</p></details>
+    <details><summary>Which payroll systems does it work with?</summary><p>Anything that exports to Excel or CSV. Humanforce timesheet exports are already set up, and other exports can be mapped.</p></details>
+    <details><summary>What if we have an enterprise agreement?</summary><p>PayScope checks the agreement and the award side by side. Where the award pays more for a shift, it uses the award, because the agreement can't pay less overall.</p></details>
+    <details><summary>Does it tell me how to fix the problem?</summary><p>Each finding shows the hours, the rate that was paid, the rate that should have been paid and the clause. That's usually enough for payroll to correct the pay rule and back-pay the difference.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. PayScope is a checking tool. Its results are for payroll to review, and you should get advice for anything you're unsure about.</p></details>
+    <details><summary>When will it be available?</summary><p>PayScope is being tested on real pay runs now. Register your interest and you'll hear as soon as it opens to new customers.</p></details>
+  </div>
+</div></section>
+
+<section class="cta" id="register"><div class="wrap">
+  <h2>Be first to try PayScope</h2>
   <p>PayScope isn't open to new customers just yet. Register your interest and I'll let you know as soon as it is.</p>
-  <a class="btn light" href="mailto:karen@payscope.com.au?subject=PayScope%3A%20register%20interest">Register your interest</a>
+  <a class="btn" href="mailto:karen@payscope.com.au?subject=PayScope%3A%20register%20interest">Register your interest</a>
   <a class="mail" href="mailto:karen@payscope.com.au">karen@payscope.com.au</a>
 </div></section>
 </main>
