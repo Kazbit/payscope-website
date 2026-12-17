@@ -7,14 +7,14 @@
 <meta name="description" content="PayScope checks every shift in a pay run against the award and enterprise agreement, and lists who has been underpaid or overpaid, with the clause and the dollar amount.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%230A4D46%22/%3E%3Cg%20transform%3D%22translate%28-19.06%20-3.54%29%20scale%281.15%29%22%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2251%22%20r%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%233CC4B0%22%20stroke-width%3D%2211%22/%3E%3Cpath%20d%3D%22M80%2066%20L93%2080%22%20stroke%3D%22%233CC4B0%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M56.5%2051.5%20L62.5%2057.5%20L73.5%2045.5%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--deep:#0A4D46;--deeper:#073A35;--teal:#0E7C6F;--mint:#3CC4B0;--coral:#FF6F59;--coral-dk:#E2533E;--coral-bg:#FFF0EC;--ink:#10211F;--slate:#566B68;--mist:#F2F6F5;--line:#DBE5E3}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3,.word{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.015em}
+h1,h2,h3,.word{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.015em}
 a{color:var(--teal)}
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -41,11 +41,11 @@ nav a.link:hover{color:var(--teal)}
 /* sample report card */
 .report{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.28);padding:22px;font-size:14.5px;transform:rotate(1.2deg)}
 .report .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.report .top b{font-family:"Inter Tight",sans-serif;font-size:17px;color:var(--deep)}
+.report .top b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;color:var(--deep)}
 .report .top span{color:var(--slate);font-size:13px}
 .total{display:flex;justify-content:space-between;align-items:center;background:var(--coral-bg);border-radius:12px;padding:12px 16px;margin-bottom:14px}
 .total span{color:var(--slate)}
-.total b{font-family:"Inter Tight",sans-serif;font-size:24px;color:var(--coral-dk)}
+.total b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--coral-dk)}
 .row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 2px;border-top:1px solid var(--line)}
 .row .who{font-weight:600}
 .row .why{grid-column:1/-1;color:var(--slate);font-size:13px}
@@ -64,7 +64,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin:0 0 14px;color:var(-
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .fact{padding:30px 22px;border-left:1px solid rgba(255,255,255,.12)}
 .fact:first-child{border-left:0}
-.fact b{display:block;font-family:"Inter Tight",sans-serif;font-size:30px;color:var(--coral);line-height:1.1;margin-bottom:6px}
+.fact b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--coral);line-height:1.1;margin-bottom:6px}
 .fact span{color:#cfe6e2;font-size:15px;line-height:1.45}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -85,7 +85,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin:0 0 14px;color:var(-
 .who-item h3{margin:0 0 4px;font-size:19px;color:var(--deep)}
 .who-item p{margin:0;color:var(--slate)}
 .quote{background:var(--deep);color:#fff;border-radius:18px;padding:34px}
-.quote p{font-size:20px;line-height:1.5;margin:0 0 16px;font-family:"Inter Tight",sans-serif}
+.quote p{font-size:20px;line-height:1.5;margin:0 0 16px;font-family:"Bricolage Grotesque",sans-serif}
 .quote span{color:var(--mint);font-weight:600}
 /* security */
 .secure{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
