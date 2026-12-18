@@ -114,6 +114,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 .yn{display:flex;flex-wrap:wrap;gap:6px 18px;min-height:46px;align-items:center}
 .yn label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:16px;cursor:pointer}
+.awards{display:grid;gap:10px}
+.awards label{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:16px;line-height:1.35;cursor:pointer}
+.awards input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--teal)}
+.awards details{border:0;padding:0}
+.awards summary{font-size:15px;font-weight:600;color:var(--teal);display:inline;justify-content:normal}
+.awards summary::after,.awards details[open] summary::after{content:none}
+.awards details .awards{margin-top:10px}
+.opt{font-weight:400;color:var(--slate)}
 .yn input{min-height:0;width:20px;height:20px;accent-color:var(--teal);margin:0}
 [hidden]{display:none!important}
 form .btn{background:var(--coral-ink);font-size:17px;padding:15px}
@@ -238,9 +246,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <label>Payroll system (optional)<input name="system" placeholder="e.g. Humanforce"></label>
       <label>Staff paid each run<select name="staff"><option value="">Choose</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>
     </div>
-    <label>Award<select name="award"><option value="">Choose</option><optgroup label="Ready now"><option>Aged Care Award 2010</option><option>Nurses Award 2020</option><option>Aged Care and Nurses Awards</option></optgroup><optgroup label="Other awards"><option>Social, Community, Home Care and Disability Services (SCHADS) Award 2010</option><option>Health Professionals and Support Services Award 2020</option><option>Children&#39;s Services Award 2010</option><option>General Retail Industry Award 2020</option><option>Hospitality Industry (General) Award 2020</option><option>Restaurant Industry Award 2020</option><option>Fast Food Industry Award 2010</option><option>Pharmacy Industry Award 2020</option><option>Clerks (Private Sector) Award 2020</option><option>Cleaning Services Award 2020</option><option>Security Services Industry Award 2020</option><option>Manufacturing and Associated Industries and Occupations Award 2020</option><option>Building and Construction General On-site Award 2020</option></optgroup><optgroup label="Something else"><option>Another award</option><option>Not sure</option></optgroup></select></label>
+    <fieldset><legend>Award <span class="opt">(tick all that apply)</span></legend><div class="awards">
+      <label><input type="checkbox" name="award" value="Aged Care Award 2010"> Aged Care Award 2010</label><label><input type="checkbox" name="award" value="Nurses Award 2020"> Nurses Award 2020</label>
+      <details><summary>Show more awards</summary><div class="awards"><label><input type="checkbox" name="award" value="Social, Community, Home Care and Disability Services (SCHADS) Award 2010"> Social, Community, Home Care and Disability Services (SCHADS) Award 2010</label><label><input type="checkbox" name="award" value="Health Professionals and Support Services Award 2020"> Health Professionals and Support Services Award 2020</label><label><input type="checkbox" name="award" value="Children&#39;s Services Award 2010"> Children&#39;s Services Award 2010</label><label><input type="checkbox" name="award" value="General Retail Industry Award 2020"> General Retail Industry Award 2020</label><label><input type="checkbox" name="award" value="Hospitality Industry (General) Award 2020"> Hospitality Industry (General) Award 2020</label><label><input type="checkbox" name="award" value="Restaurant Industry Award 2020"> Restaurant Industry Award 2020</label><label><input type="checkbox" name="award" value="Fast Food Industry Award 2010"> Fast Food Industry Award 2010</label><label><input type="checkbox" name="award" value="Pharmacy Industry Award 2020"> Pharmacy Industry Award 2020</label><label><input type="checkbox" name="award" value="Clerks (Private Sector) Award 2020"> Clerks (Private Sector) Award 2020</label><label><input type="checkbox" name="award" value="Cleaning Services Award 2020"> Cleaning Services Award 2020</label><label><input type="checkbox" name="award" value="Security Services Industry Award 2020"> Security Services Industry Award 2020</label><label><input type="checkbox" name="award" value="Manufacturing and Associated Industries and Occupations Award 2020"> Manufacturing and Associated Industries and Occupations Award 2020</label><label><input type="checkbox" name="award" value="Building and Construction General On-site Award 2020"> Building and Construction General On-site Award 2020</label></div></details>
+      <label><input type="checkbox" name="award" value="Another award" id="anotherAward"> Another award</label>
+    </div></fieldset>
     <label id="otherAward" hidden>Which award?<input name="otheraward" placeholder="The award's name"></label>
-    <p class="hint">Don't see your award? Choose Another award and tell me which one. I can set PayScope up for your award and your enterprise agreement.</p>
+    <p class="hint">Don't see your award? Tick Another award and tell me which one. I can set PayScope up for your award and your enterprise agreement.</p>
     <fieldset><legend>Enterprise agreement?</legend><div class="yn"><label><input type="radio" name="eba" value="Yes"> Yes</label><label><input type="radio" name="eba" value="No"> No</label></div></fieldset>
     <label id="ebaName" hidden>Agreement name (optional)<input name="ebaname" placeholder="e.g. Sunnyside Aged Care Enterprise Agreement 2024"></label>
     <fieldset><legend>What would you like?</legend><div class="yn">
@@ -262,14 +274,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 // The agreement name box shows only when they say they have one
 for (const r of document.querySelectorAll('[name=eba]')) r.addEventListener('change', () => { document.getElementById('ebaName').hidden = r.value !== 'Yes'; });
 // Another award: ask which one
-document.querySelector('[name=award]').addEventListener('change', e => { document.getElementById('otherAward').hidden = e.target.value !== 'Another award'; });
+document.getElementById('anotherAward').addEventListener('change', e => { document.getElementById('otherAward').hidden = !e.target.checked; });
 // No server yet: the form opens an email to Karen with the details filled in.
 document.getElementById('regForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   for (const el of f.querySelectorAll('[required]')) if (!el.checkValidity()) { el.reportValidity(); el.focus(); return; }
   const v = n => f.elements[n].value.trim();
-  const body = `Name: ${v('name')}\nEmail: ${v('email')}\nBusiness: ${v('business')}\nPayroll system: ${v('system') || '-'}\nStaff paid each run: ${v('staff') || '-'}\nAward: ${v('award') === 'Another award' && v('otheraward') ? v('otheraward') : v('award') || '-'}\nEnterprise agreement: ${v('eba') || '-'}${v('eba') === 'Yes' && v('ebaname') ? ' (' + v('ebaname') + ')' : ''}\nWants: ${v('want')}`;
+  const body = `Name: ${v('name')}\nEmail: ${v('email')}\nBusiness: ${v('business')}\nPayroll system: ${v('system') || '-'}\nStaff paid each run: ${v('staff') || '-'}\nAwards: ${[...f.querySelectorAll('[name=award]:checked')].map(c => c.value === 'Another award' ? v('otheraward') || c.value : c.value).join(', ') || '-'}\nEnterprise agreement: ${v('eba') || '-'}${v('eba') === 'Yes' && v('ebaname') ? ' (' + v('ebaname') + ')' : ''}\nWants: ${v('want')}`;
   location.href = 'mailto:karen@payscope.com.au?subject=' + encodeURIComponent('PayScope: ' + (v('want') === 'A demo' ? 'demo request' : 'register interest') + ', ' + v('business')) + '&body=' + encodeURIComponent(body);
   const s = document.getElementById('sent');
   s.textContent = 'Your email should now be open with your details. Press send and you\'re registered.';
