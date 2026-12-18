@@ -25,6 +25,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
 .logo svg{width:40px;height:40px;flex:none}
 .word{font-size:25px;font-weight:700;letter-spacing:-.02em}.word span{color:var(--teal)}
+.slogan{margin-right:auto;padding-left:16px;margin-left:16px;border-left:1px solid var(--line);color:var(--slate);font-size:15px}
+footer b{color:var(--deep);font-weight:600}
 .btn{display:inline-block;padding:13px 22px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font:600 16px/1.2 Inter,sans-serif;border:0;cursor:pointer}
 .btn:hover{background:#073A35}
 header .btn{padding:10px 18px;font-size:15px}
@@ -135,6 +137,7 @@ form .alt{margin:0;font-size:14px;color:var(--slate)}
 footer{padding:28px 0;color:var(--slate);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
+@media(max-width:700px){.slogan{display:none}}
 @media(max-width:900px){
   .open .after,.note,.reg .wrap{grid-template-columns:1fr}
   .open .go{text-align:left}
@@ -146,14 +149,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top" aria-label="PayScope home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0A4D46"/><g transform="translate(-19.06 -3.54) scale(1.15)"><circle cx="65" cy="51" r="20.5" fill="none" stroke="#3CC4B0" stroke-width="11"/><path d="M80 66 L93 80" stroke="#3CC4B0" stroke-width="11" stroke-linecap="round"/><path d="M56.5 51.5 L62.5 57.5 L73.5 45.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="word">Pay<span>Scope</span></span></a>
+  <a class="logo" href="#top" aria-label="PayScope home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0A4D46"/><g transform="translate(-19.06 -3.54) scale(1.15)"><circle cx="65" cy="51" r="20.5" fill="none" stroke="#3CC4B0" stroke-width="11"/><path d="M80 66 L93 80" stroke="#3CC4B0" stroke-width="11" stroke-linecap="round"/><path d="M56.5 51.5 L62.5 57.5 L73.5 45.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="word">Pay<span>Scope</span></span></a><span class="slogan">Payroll accuracy, in focus</span>
   <a class="btn" href="#register">Register interest</a>
 </div></header>
 
 <main id="top">
 <div class="open"><div class="wrap">
   <h1>Catch underpayments before pay&nbsp;day, not after.</h1>
-  <p class="aside">And overpayments. Nobody likes paying more than they have to.</p>
+  <p class="aside">Overpayments too. Pay every employee correctly, first time, every&nbsp;time.</p>
   <p class="eg">For example: 8 hours on a Sunday, paid at 200%. <span class="is">The award says 218.75%.</span></p>
   <p class="case"><span><b>Casual registered nurse</b>, Nurses Award 2020</span><span><b class="num">$62.04</b> short in one shift</span><span>Made-up example</span></p>
   <div class="after">
@@ -271,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 PayScope, Cleveland, Queensland</span>
+  <span><b>Payroll accuracy, in focus.</b> &copy; 2026 PayScope, Cleveland, Queensland</span>
   <span>PayScope is a checking tool. Its results are for payroll to review and are not legal advice.</span>
 </div></footer>
 <script>
