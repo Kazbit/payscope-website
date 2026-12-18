@@ -86,9 +86,10 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.025em;marg
 
 /* note from Karen */
 .note{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.note blockquote{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
-.note cite{display:block;margin-top:18px;font:600 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
+.note blockquote{margin:0;padding-left:24px;border-left:4px solid var(--coral);font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
+.note cite{display:block;margin:18px 0 0 28px;font:600 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
 .note cite span{display:block;font-weight:400;color:var(--slate)}
+.data{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:24px 24px 6px}
 .data h3{font-size:17px;margin:0 0 2px;color:var(--deep)}
 .data p{margin:0 0 18px;color:var(--slate);font-size:15.5px}
 
@@ -213,7 +214,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section aria-label="Why PayScope exists"><div class="wrap note">
   <div>
-    <blockquote>"I run payroll every fortnight. I built PayScope so I could check every shift without working through spreadsheets by hand. It does the checking I was already doing, and it shows its working."</blockquote>
+    <blockquote>&ldquo;I've worked in payroll for over 30 years, many of them as a bookkeeper looking after clients in all kinds of industries. The same question kept coming up: are we paying our staff correctly? Most owners didn't really know. When I looked, the cause was often a setting in the payroll software, so the same error went through every pay run. I built PayScope to catch those errors before pay day.&rdquo;</blockquote>
     <cite>Karen Dyer<span>Founder, Cleveland, Queensland</span></cite>
   </div>
   <div class="data" aria-label="Your data">
