@@ -7,7 +7,7 @@
 <meta name="description" content="PayScope checks every shift in a pay run against the award and enterprise agreement, and lists who has been underpaid or overpaid, with the clause and the dollar amount.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%230A4D46%22/%3E%3Cg%20transform%3D%22translate%28-19.06%20-3.54%29%20scale%281.15%29%22%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2251%22%20r%3D%2220.5%22%20fill%3D%22none%22%20stroke%3D%22%233CC4B0%22%20stroke-width%3D%2211%22/%3E%3Cpath%20d%3D%22M80%2066%20L93%2080%22%20stroke%3D%22%233CC4B0%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M56.5%2051.5%20L62.5%2057.5%20L73.5%2045.5%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--deep:#0A4D46;--teal:#0E7C6F;--mint:#3CC4B0;--coral:#FF6F59;--coral-ink:#C8432E;--coral-bg:#FFF0EC;--ink:#10211F;--slate:#566B68;--mist:#F2F6F5;--line:#DBE5E3;--paper:#FFFFFF}
 *{box-sizing:border-box}
@@ -15,7 +15,8 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-h1,h2,h3,.word,.num{font-family:"Bricolage Grotesque",Inter,sans-serif}
+h1,h2,h3,.num{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.word{font-family:"Bricolage Grotesque",Inter,sans-serif} /* matches the logo files */
 .num,td.m{font-variant-numeric:tabular-nums}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
@@ -33,9 +34,9 @@ header .btn{padding:10px 18px;font-size:15px}
 
 /* opening: one real finding, set as the headline */
 .open{padding:56px 0 76px}
-.open h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.035em;font-weight:700;margin:0;max-width:20ch;text-wrap:balance}
-.open .aside{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:clamp(19px,2vw,24px);font-weight:500;line-height:1.3;color:var(--teal);margin:18px 0 0}
-.open .eg{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:30px 0 0;max-width:34ch}
+.open h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;font-weight:700;margin:0;max-width:20ch;text-wrap:balance}
+.open .aside{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(19px,2vw,24px);font-weight:500;line-height:1.3;color:var(--teal);margin:18px 0 0}
+.open .eg{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:30px 0 0;max-width:34ch}
 .open .eg .is{color:var(--coral-ink)}
 .open .case{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;color:var(--slate);font-size:15px}
 .open .case b{color:var(--ink);font-weight:600}
@@ -62,7 +63,7 @@ tr.bad .diff{color:var(--coral-ink);font-weight:700}
 tr.bad .why{color:#7A3326}
 .ok{color:var(--teal);font-weight:600}
 .sheet .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;font-size:15px}
-.sheet .foot b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;color:var(--coral-ink)}
+.sheet .foot b{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;color:var(--coral-ink)}
 .sheet .foot span{color:var(--slate);font-size:13px;align-self:center}
 
 /* mistakes */
@@ -86,7 +87,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.025em;marg
 
 /* note from Karen */
 .note{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.note blockquote{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
+.note blockquote{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
 .note cite{display:block;margin-top:18px;font:600 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
 .note cite span{display:block;font-weight:400;color:var(--slate)}
 .data h3{font-size:17px;margin:0 0 2px;color:var(--deep)}
