@@ -282,7 +282,7 @@ document.getElementById('regForm').addEventListener('submit', e => {
   for (const el of f.querySelectorAll('[required]')) if (!el.checkValidity()) { el.reportValidity(); el.focus(); return; }
   const v = n => f.elements[n].value.trim();
   const body = `Name: ${v('name')}\nEmail: ${v('email')}\nBusiness: ${v('business')}\nPayroll system: ${v('system') || '-'}\nStaff paid each run: ${v('staff') || '-'}\nAwards: ${[...f.querySelectorAll('[name=award]:checked')].map(c => c.value === 'Another award' ? v('otheraward') || c.value : c.value).join(', ') || '-'}\nEnterprise agreement: ${v('eba') || '-'}${v('eba') === 'Yes' && v('ebaname') ? ' (' + v('ebaname') + ')' : ''}\nWants: ${v('want')}`;
-  location.href = 'mailto:karen@payscope.com.au?subject=' + encodeURIComponent('PayScope: ' + (v('want') === 'A demo' ? 'demo request' : 'register interest') + ', ' + v('business')) + '&body=' + encodeURIComponent(body);
+  location.href = 'mailto:karen@payscope.com.au?subject=' + encodeURIComponent('PayScope: register interest' + (v('want') === 'A demo' ? ' (demo)' : '') + ', ' + v('business')) + '&body=' + encodeURIComponent(body);
   const s = document.getElementById('sent');
   s.textContent = 'Your email should now be open with your details. Press send and you\'re registered.';
   s.hidden = false;
