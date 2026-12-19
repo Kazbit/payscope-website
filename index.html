@@ -28,6 +28,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .word{line-height:1.05;font-size:42px;font-weight:700;letter-spacing:-.02em}.word span{color:var(--teal)}
 .slogan{white-space:nowrap;margin-top:4px;color:var(--coral-ink);font-size:17px;font-weight:600}
 footer b{color:var(--coral-ink);font-weight:600}
+footer a{color:var(--slate)}
 .btn{display:inline-block;padding:13px 22px;border-radius:10px;background:var(--coral-ink);color:#fff;text-decoration:none;font:600 16px/1.2 Inter,sans-serif;border:0;cursor:pointer}
 .btn:hover{background:#A8361F}
 header .btn{padding:14px 24px;font-size:17px;white-space:nowrap}
@@ -269,15 +270,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <label><input type="radio" name="want" value="A demo" checked> Show me a demo</label>
       <label><input type="radio" name="want" value="Let me know when it opens"> Just let me know when it opens</label>
     </div></fieldset>
+    <p class="alt">Pressing Register interest opens your own email with these details filled in. Nothing is sent until you press send, and nothing is saved on this website. I'll use your details only to contact you about PayScope, and I won't add you to a mailing list or share them. Please don't include any employee or payroll details. To have your details deleted, email <a href="mailto:karen@payscope.com.au">karen@payscope.com.au</a>. <a href="privacy.html">Privacy policy</a></p>
     <button class="btn" type="submit">Register interest</button>
     <p id="sent" role="status" hidden></p>
-    <p class="alt">This opens your email with your details filled in, ready to send. Or write to <a href="mailto:karen@payscope.com.au">karen@payscope.com.au</a>.</p>
+    <p class="alt">Or write to <a href="mailto:karen@payscope.com.au">karen@payscope.com.au</a>.</p>
   </form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <span><b>Payroll accuracy, in focus.</b> &copy; 2026 PayScope, Cleveland, Queensland</span>
+  <span><a href="privacy.html">Privacy</a></span>
   <span>PayScope is a checking tool. Its results are for payroll to review and are not legal advice.</span>
 </div></footer>
 <script>
