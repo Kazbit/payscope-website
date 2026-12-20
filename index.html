@@ -21,11 +21,13 @@ a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
 
 /* header */
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+[id]{scroll-margin-top:110px}
 .logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--deep)}
-.logo svg{width:68px;height:68px;flex:none}
+.logo svg{width:56px;height:56px;flex:none}
 .name{display:flex;flex-direction:column}
-.word{line-height:1.05;font-size:42px;font-weight:700;letter-spacing:-.02em}.word span{color:var(--teal)}
+.word{line-height:1.05;font-size:36px;font-weight:700;letter-spacing:-.02em}.word span{color:var(--teal)}
 .slogan{white-space:nowrap;margin-top:4px;color:var(--coral-ink);font-size:17px;font-weight:600}
 footer b{color:var(--coral-ink);font-weight:600}
 footer a{color:var(--slate)}
@@ -42,24 +44,27 @@ header .btn{padding:14px 24px;font-size:17px;white-space:nowrap}
 .open .go{text-align:right}
 .open .go small{display:block;margin-top:8px;color:var(--slate);font-size:14px}
 
-/* the lens: a blurred pay sheet with one shift brought into focus */
+/* hero: one shift, checked */
 .open .grid h1{font-size:clamp(40px,5.4vw,76px)}
 .open .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
-.lens{position:relative;margin:0}
-.lens .rows{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 30px 60px -30px rgba(10,77,70,.35)}
-.lens .r{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--slate);filter:blur(2.6px)}
-.lens .r:last-child{border-bottom:0}
-.lens .r b{color:var(--ink);font-weight:600}
-.lens .r span:last-child{text-align:right}
-.lens .glass{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-128px 0 0 -150px;border-radius:50%;border:14px solid var(--mint);background:var(--paper);display:grid;place-content:center;text-align:center;box-shadow:0 18px 40px -12px rgba(10,77,70,.45);animation:sweep 1.4s cubic-bezier(.2,.7,.2,1) .2s both}
-.lens .glass::after{content:"";position:absolute;width:22px;height:84px;border-radius:11px;background:var(--mint);right:-30px;bottom:-62px;transform:rotate(-45deg)}
-.lens .glass small{font-size:13px;color:var(--slate)}
-.lens .glass b{font-family:"Plus Jakarta Sans",sans-serif;font-size:40px;line-height:1.05;letter-spacing:-.02em;color:var(--coral-ink)}
-.lens .glass span{font-size:14px;font-weight:600;color:var(--ink)}
-.lens figcaption{margin-top:34px;font-size:15px;color:var(--slate);max-width:44ch}
-.lens figcaption b{color:var(--ink);font-weight:600}
-@keyframes sweep{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.lens .glass{animation:none}}
+.find{margin:0}
+.find .card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--coral);border-radius:12px;padding:24px 26px;box-shadow:0 30px 60px -34px rgba(10,77,70,.4)}
+.find .per{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--slate)}
+.find .per b{color:var(--ink);font-weight:600}
+.find .chip{font-size:13px;font-weight:600;color:var(--teal);background:var(--mist);border-radius:20px;padding:3px 10px}
+.find dl{margin:20px 0 0;display:grid;gap:14px}
+.find dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center}
+.find dt{font-size:14px;color:var(--slate)}
+.find dd{margin:0;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.find .bar{height:12px;border-radius:6px;background:var(--line)}
+.find .bar i{display:block;height:100%;border-radius:6px;background:var(--teal)}
+.find .gap{display:block;height:100%;margin-left:auto;background:var(--coral);border-radius:0 6px 6px 0;animation:gap 1s .6s both}
+.find .short{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.find .short span,.find .short b{font-weight:600;white-space:nowrap}
+.find .short b{font-family:"Plus Jakarta Sans",sans-serif;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--coral-ink)}
+.find figcaption{margin-top:18px;font-size:15px;color:var(--slate);max-width:46ch}
+@keyframes gap{from{opacity:0;transform:scaleX(0);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){.find .gap{animation:none}}
 
 /* pictures of the app */
 .shot{margin:0}
@@ -206,13 +211,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 @media(max-width:900px){
   .open .after,.note,.reg .wrap,.open .grid,.shots,.rewind .grid,.flow,.who,.extra{grid-template-columns:1fr}
-  .lens{max-width:520px}
+  .find{max-width:520px}
   .open .go{text-align:left}
   .wrong{grid-template-columns:1fr}
   .how{grid-template-columns:1fr}
 }
 @media(max-width:400px){header .more{display:none}}
-@media(max-width:520px){.lens .glass{width:190px;height:190px;margin:-105px 0 0 -110px}.lens .glass b{font-size:32px}.wrap{padding:0 20px}form .row{grid-template-columns:1fr}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}form{padding:20px}}
+@media(max-width:520px){.find .card{padding:20px}.find .short b{font-size:32px}.find dl div{grid-template-columns:6.8em minmax(0,1fr) auto;gap:8px}.wrap{padding:0 20px}form .row{grid-template-columns:1fr}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}form{padding:20px}}
 @media(max-width:350px){.logo svg{width:40px;height:40px}.word{font-size:24px}.slogan{font-size:11.5px}header .btn{padding:10px 12px}}
 </style>
 </head>
@@ -229,17 +234,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h1>Catch underpayments before pay&nbsp;day, not after.</h1>
     <p class="aside">Overpayments too. Pay every employee correctly, first time, every&nbsp;time.</p>
   </div>
-  <figure class="lens" aria-label="A pay run with one shift magnified: $62.04 short on a Sunday">
-    <div class="rows" aria-hidden="true">
-      <div class="r"><span><b>Daniel O.</b> Cook</span><span>Sat 20 Dec</span><span>$331.13</span></div>
-      <div class="r"><span><b>Liam B.</b> Care worker</span><span>Tue 16 Dec</span><span>$374.90</span></div>
-      <div class="r"><span><b>Priya S.</b> Registered nurse</span><span>Sun 21 Dec</span><span>$661.76</span></div>
-      <div class="r"><span><b>Sam R.</b> Lifestyle</span><span>Wed 17 Dec</span><span>$139.20</span></div>
-      <div class="r"><span><b>Ava M.</b> Enrolled nurse</span><span>Mon 22 Dec</span><span>$312.48</span></div>
-      <div class="r"><span><b>Grace T.</b> Care worker</span><span>Thu 25 Dec</span><span>$416.60</span></div>
+  <figure class="find">
+    <div class="card" role="img" aria-label="One shift checked: casual registered nurse, Sunday 21 December, paid at 200% when the award says 218.75%, so $62.04 short.">
+      <div class="per" aria-hidden="true"><span><b>Priya S.</b> Casual registered nurse</span><span class="chip">Rate Lens</span></div>
+      <dl aria-hidden="true">
+        <div><dt>Paid at 200%</dt><dd class="bar"><i style="width:91.4%"></i></dd><dd>$661.76</dd></div>
+        <div><dt>Award 218.75%</dt><dd class="bar"><i style="width:100%;display:flex"><span class="gap" style="width:8.6%"></span></i></dd><dd>$723.80</dd></div>
+      </dl>
+      <p class="short" aria-hidden="true"><span>Sun 21 Dec, 8 hours</span><b class="num">$62.04 short</b></p>
     </div>
-    <div class="glass" aria-hidden="true"><small>Sun 21 Dec, 8 hours</small><b class="num">$62.04</b><span>short</span></div>
-    <figcaption><b>Casual registered nurse, Nurses Award 2020.</b> Paid at 200% for a Sunday. The award says 218.75%. Made-up example.</figcaption>
+    <figcaption>Nurses Award 2020, Sunday rate for a casual. A made-up example of one finding.</figcaption>
   </figure>
   </div>
   <div class="after">
