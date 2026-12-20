@@ -46,6 +46,66 @@ header .btn{padding:14px 24px;font-size:17px;white-space:nowrap}
 .open .go{text-align:right}
 .open .go small{display:block;margin-top:8px;color:var(--slate);font-size:14px}
 
+/* the lens: a blurred pay sheet with one shift brought into focus */
+.open .grid h1{font-size:clamp(40px,5.4vw,76px)}
+.open .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.lens{position:relative;margin:0}
+.lens .rows{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 30px 60px -30px rgba(10,77,70,.35)}
+.lens .r{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--slate);filter:blur(2.6px)}
+.lens .r:last-child{border-bottom:0}
+.lens .r b{color:var(--ink);font-weight:600}
+.lens .r span:last-child{text-align:right}
+.lens .glass{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-128px 0 0 -150px;border-radius:50%;border:14px solid var(--mint);background:var(--paper);display:grid;place-content:center;text-align:center;box-shadow:0 18px 40px -12px rgba(10,77,70,.45);animation:sweep 1.4s cubic-bezier(.2,.7,.2,1) .2s both}
+.lens .glass::after{content:"";position:absolute;width:22px;height:84px;border-radius:11px;background:var(--mint);right:-30px;bottom:-62px;transform:rotate(-45deg)}
+.lens .glass small{font-size:13px;color:var(--slate)}
+.lens .glass b{font-family:"Plus Jakarta Sans",sans-serif;font-size:40px;line-height:1.05;letter-spacing:-.02em;color:var(--coral-ink)}
+.lens .glass span{font-size:14px;font-weight:600;color:var(--ink)}
+.lens figcaption{margin-top:34px;font-size:15px;color:var(--slate);max-width:44ch}
+.lens figcaption b{color:var(--ink);font-weight:600}
+@keyframes sweep{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.lens .glass{animation:none}}
+
+/* pictures of the app */
+.shot{margin:0}
+.shot .frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 24px 50px -28px rgba(16,33,31,.4)}
+.shot .bar{display:flex;gap:6px;padding:10px 14px;background:var(--mist);border-bottom:1px solid var(--line)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:12px;font-size:15px;color:var(--slate)}
+.shots{display:grid;gap:40px;max-width:1000px}
+.shots .stack{display:grid;gap:28px}
+.pt{margin:0 0 6px;font-size:18px;color:var(--ink)}
+
+/* Rewind */
+.rewind .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:center}
+.rewind ul{margin:0 0 20px;padding:0;list-style:none}
+.rewind li{padding:12px 0;border-top:1px solid var(--line)}
+.rewind li b{display:block;color:var(--ink)}
+.rewind li{color:var(--slate)}
+.rewind .fine{font-size:14px;color:var(--slate);margin:0}
+
+/* privacy: the file stays with you */
+.keep{background:var(--deep);color:#fff}
+.keep h2{color:#fff;font-size:clamp(34px,5vw,60px);max-width:16ch}
+.keep .lead{color:#B9DCD5}
+.flow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.flow div{border-radius:14px;padding:24px 26px}
+.flow .you{background:#fff;color:var(--ink)}
+.flow .us{border:2px dashed rgba(255,255,255,.35)}
+.flow h3{margin:0 0 12px;font-size:20px}
+.flow .you h3{color:var(--deep)}
+.flow ul{margin:0;padding-left:20px}
+.flow li{margin:0 0 6px}
+.flow .us li{color:#DCEFEB}
+.flow .no{margin:14px 0 0;font-weight:600;color:var(--mint)}
+
+/* who it's for */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
+.who div{padding:18px 0;border-top:1px solid var(--line)}
+.who h3{margin:0 0 4px;font-size:19px}
+.who p{margin:0;color:var(--slate);font-size:16px}
+.who .ready h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:10px;vertical-align:2px}
+
 /* the pay run, checked */
 .run{background:var(--deep);color:#fff;padding:76px 0 84px}
 .run .sub{color:#B9DCD5;margin:0 0 34px;max-width:60ch}
@@ -87,7 +147,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.025em;marg
 .how code{font:500 14px/1 Inter,sans-serif;background:var(--mist);padding:2px 6px;border-radius:4px;color:var(--ink)}
 
 /* note from Karen */
-.note{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.note{max-width:860px}
 .note blockquote{margin:0;padding-left:24px;border-left:4px solid var(--coral);font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
 .note cite{display:block;margin:18px 0 0 28px;font:600 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
 .note cite span{display:block;font-weight:400;color:var(--slate)}
@@ -141,13 +201,14 @@ footer{padding:28px 0;color:var(--slate);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:900px){
-  .open .after,.note,.reg .wrap{grid-template-columns:1fr}
+  .open .after,.note,.reg .wrap,.open .grid,.shots,.rewind .grid,.flow,.who{grid-template-columns:1fr}
+  .lens{max-width:520px}
   .open .go{text-align:left}
   .wrong{grid-template-columns:1fr}
   .how{grid-template-columns:1fr}
 }
 @media(max-width:400px){header .more{display:none}}
-@media(max-width:520px){.wrap{padding:0 20px}form .row{grid-template-columns:1fr}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}form{padding:20px}}
+@media(max-width:520px){.lens .glass{width:190px;height:190px;margin:-105px 0 0 -110px}.lens .glass b{font-size:32px}.wrap{padding:0 20px}form .row{grid-template-columns:1fr}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}form{padding:20px}}
 @media(max-width:350px){.logo svg{width:40px;height:40px}.word{font-size:24px}.slogan{font-size:11.5px}header .btn{padding:10px 12px}}
 </style>
 </head>
@@ -159,10 +220,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <main id="top">
 <div class="open"><div class="wrap">
-  <h1>Catch underpayments before pay&nbsp;day, not after.</h1>
-  <p class="aside">Overpayments too. Pay every employee correctly, first time, every&nbsp;time.</p>
-  <p class="eg">For example: 8 hours on a Sunday, paid at 200%. <span class="is">The award says 218.75%.</span></p>
-  <p class="case"><span><b>Casual registered nurse</b>, Nurses Award 2020</span><span><b class="num">$62.04</b> short in one shift</span><span>Made-up example</span></p>
+  <div class="grid">
+  <div>
+    <h1>Catch underpayments before pay&nbsp;day, not after.</h1>
+    <p class="aside">Overpayments too. Pay every employee correctly, first time, every&nbsp;time.</p>
+  </div>
+  <figure class="lens" aria-label="A pay run with one shift magnified: $62.04 short on a Sunday">
+    <div class="rows" aria-hidden="true">
+      <div class="r"><span><b>Daniel O.</b> Cook</span><span>Sat 20 Dec</span><span>$331.13</span></div>
+      <div class="r"><span><b>Liam B.</b> Care worker</span><span>Tue 16 Dec</span><span>$374.90</span></div>
+      <div class="r"><span><b>Priya S.</b> Registered nurse</span><span>Sun 21 Dec</span><span>$661.76</span></div>
+      <div class="r"><span><b>Sam R.</b> Lifestyle</span><span>Wed 17 Dec</span><span>$139.20</span></div>
+      <div class="r"><span><b>Ava M.</b> Enrolled nurse</span><span>Mon 22 Dec</span><span>$312.48</span></div>
+      <div class="r"><span><b>Grace T.</b> Care worker</span><span>Thu 25 Dec</span><span>$416.60</span></div>
+    </div>
+    <div class="glass" aria-hidden="true"><small>Sun 21 Dec, 8 hours</small><b class="num">$62.04</b><span>short</span></div>
+    <figcaption><b>Casual registered nurse, Nurses Award 2020.</b> Paid at 200% for a Sunday. The award says 218.75%. Made-up example.</figcaption>
+  </figure>
+  </div>
   <div class="after">
     <p>PayScope checks every shift in your pay run against the award and your enterprise agreement. It tells you who was paid wrong, by how much and under which clause, before pay day.</p>
     <div class="go"><a class="btn" href="#register">Register interest</a><small>Not open to new customers yet</small></div>
@@ -205,6 +280,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </div></section>
 
+<section class="mist" aria-labelledby="app-h"><div class="wrap">
+  <h2 id="app-h">What you see in PayScope</h2>
+  <p class="lead">These are pictures of the app checking its made-up sample fortnight.</p>
+  <div class="shots">
+    <figure class="shot"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/app-run.webp" width="1600" height="1111" loading="lazy" alt="PayScope results: $586.08 underpaid across 15 shifts for 6 staff, with super owed, and bars showing public holiday, shift penalty and overtime as the biggest causes."></div>
+      <figcaption>The total owed for the pay run, the super on it, and where the money is missing.</figcaption></figure>
+    <div class="stack">
+      <figure class="shot"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/app-under.webp" width="1600" height="572" loading="lazy" alt="The Underpaid list: each shift with what was paid, what should be paid, the amount short and the reason, such as Public holiday or Overtime."></div>
+        <figcaption>Every underpaid shift, with what was paid, what it should be and why. Click a shift to see the rule and clause behind it.</figcaption></figure>
+      <div><p class="pt"><b>Download it to Excel.</b></p><p style="margin:0;color:var(--slate);font-size:15px">Every list downloads as a spreadsheet with your business name, the file checked and the date, ready to keep with your pay records.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="rewind" aria-labelledby="rw-h"><div class="wrap grid">
+  <div>
+    <h2 id="rw-h">Rewind: look back over past pay runs</h2>
+    <p class="lead" style="margin-bottom:20px">Found a mistake in this pay run? It has probably been there for a while. Drop in months of pay files at once and PayScope adds up what's owed.</p>
+    <ul>
+      <li><b>Each pay run, checked with the rates for its dates</b>A shift from last March is checked against last March's rates.</li>
+      <li><b>Gaps and repeats are shown</b>A strip shows which periods you've covered. A shift that's in two files counts once.</li>
+      <li><b>One back-pay figure</b>Totals by person and by pay run, with the super on it, in one Excel workbook.</li>
+    </ul>
+    <p class="fine">Built for the last 12 to 18 months. Penalty and overtime rules are applied as they are today, so findings from older periods should be checked before they're paid back.</p>
+  </div>
+  <figure class="shot"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/app-rewind.webp" width="1600" height="795" loading="lazy" alt="Rewind results: $867.69 underpaid across 5 pay files from September to December, a strip of coloured blocks for each pay file with one hatched gap, and totals for super and back pay."></div>
+    <figcaption>Rewind over five made-up fortnights, with one missing.</figcaption></figure>
+</div></section>
+
 <section class="mist" aria-labelledby="how-h"><div class="wrap">
   <h2 id="how-h">Use the export you already have</h2>
   <p class="lead">No new payroll system, and no change to how your team works.</p>
@@ -220,10 +324,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <blockquote>&ldquo;I've been a bookkeeper for over 30 years, mostly running payroll for clients in all kinds of industries, from simple pay runs to complex ones. The same question kept coming up: are we paying our staff correctly? Most owners didn't really know. When I looked, the cause was often a setting in the payroll software, so the same error went through every pay run. I built PayScope to catch those errors before pay day.&rdquo;</blockquote>
     <cite>Karen Dyer<span>Founder, Cleveland, Queensland</span></cite>
   </div>
-  <div class="data" aria-label="Your data">
-    <h3>Never uploaded</h3><p>Your timesheet is read in your browser and stays on your computer.</p>
-    <h3>Results are yours</h3><p>Download the findings as an Excel file and keep them with your pay records.</p>
-    <h3>Only your team</h3><p>Each business has its own login, limited to the people you choose.</p>
+</div></section>
+
+<section class="keep" aria-labelledby="keep-h"><div class="wrap">
+  <h2 id="keep-h">Your payroll file never leaves your computer.</h2>
+  <p class="lead">Most online tools ask you to upload your payroll. PayScope doesn't. The checking happens in your web browser, so staff names, hours and pay stay with you.</p>
+  <div class="flow">
+    <div class="you"><h3>On your computer</h3><ul><li>Your pay export or timesheet is opened and read</li><li>Every shift is checked against the award and your agreement</li><li>Results and Excel downloads are made</li></ul></div>
+    <div class="us"><h3>On PayScope's server</h3><ul><li>Your login, with a 6-digit code from your phone</li><li>Your business settings and agreement rates</li></ul><p class="no">No staff names, hours or pay. Ever.</p></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="who-h"><div class="wrap">
+  <h2 id="who-h">Who PayScope is for</h2>
+  <p class="lead">Payroll and finance teams who want to know their pay runs are right before the money goes out.</p>
+  <div class="who">
+    <div class="ready"><h3>Aged care providers</h3><p>Ready now, with the Aged Care Award 2010, the Nurses Award 2020 and your enterprise agreement.</p></div>
+    <div class="ready"><h3>Humanforce users</h3><p>Pay exports and timesheets are read as they come, with no changes.</p></div>
+    <div><h3>Other industries</h3><p>Other awards can be set up. Tell me which one when you register.</p></div>
+    <div><h3>Employers with an enterprise agreement</h3><p>Every shift is checked under the agreement and the award, side by side.</p></div>
   </div>
 </div></section>
 
@@ -234,6 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <details><summary>Which payroll systems does it work with?</summary><p>Anything that exports to Excel or CSV. Humanforce timesheet exports are already set up, and other exports can be mapped.</p></details>
     <details><summary>Which awards does it cover?</summary><p>Aged care is ready first, with the Aged Care Award 2010 and the Nurses Award 2020. Other industries and awards can be set up too.</p></details>
     <details><summary>What if we have an enterprise agreement?</summary><p>PayScope checks the agreement and the award side by side. Where the award pays more for a shift, it uses the award, because the agreement can't pay less overall.</p></details>
+    <details><summary>Can it check past pay runs?</summary><p>Yes. Rewind checks several pay files at once, each with the rates for its own dates, and adds up what's owed by person, with the super. It's built for the last 12 to 18 months for now.</p></details>
     <details><summary>Is this legal advice?</summary><p>No. PayScope is a checking tool. Its results are for payroll to review, and you should get advice for anything you're unsure about.</p></details>
     <details><summary>When will it be available?</summary><p>PayScope is being tested on real pay runs now. Register your interest and you'll hear as soon as it opens to new customers.</p></details>
   </div>
