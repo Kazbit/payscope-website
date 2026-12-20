@@ -15,8 +15,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-h1,h2,h3,.num,.word{font-family:"Plus Jakarta Sans",Inter,sans-serif}
-.num,td.m{font-variant-numeric:tabular-nums}
+h1,h2,.word{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
 
@@ -32,121 +31,13 @@ footer b{color:var(--coral-ink);font-weight:600}
 .btn:hover{background:#A8361F}
 header .btn{padding:14px 24px;font-size:17px;white-space:nowrap}
 
-/* opening: one real finding, set as the headline */
-.open{padding:56px 0 76px}
-.open h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;font-weight:700;margin:0;max-width:20ch;text-wrap:balance}
-.open .aside{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(19px,2vw,24px);font-weight:500;line-height:1.3;color:var(--teal);margin:18px 0 0}
-.open .eg{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:30px 0 0;max-width:34ch}
-.open .eg .is{color:var(--coral-ink)}
-.open .case{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;color:var(--slate);font-size:15px}
-.open .case b{color:var(--ink);font-weight:600}
-.open .after{display:grid;grid-template-columns:minmax(0,560px) auto;gap:32px;align-items:end;margin-top:52px;padding-top:28px;border-top:2px solid var(--ink)}
-.open .after p{margin:0;font-size:20px;line-height:1.5}
-.open .go{text-align:right}
-.open .go small{display:block;margin-top:8px;color:var(--slate);font-size:14px}
-
-/* the pay run, checked */
-.run{background:var(--deep);color:#fff;padding:76px 0 84px}
-.run .sub{color:#B9DCD5;margin:0 0 34px;max-width:60ch}
-.sheet{background:var(--paper);color:var(--ink);border-radius:6px;overflow:hidden}
-.sheet .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--slate)}
-.sheet .head b{color:var(--ink);font-size:15px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
-th{text-align:left;font-weight:500;color:var(--slate);font-size:13px;padding:12px 24px 8px;border-bottom:1px solid var(--line)}
-td{padding:14px 24px;border-bottom:1px solid var(--line);vertical-align:top}
-th.m,td.m{text-align:right;white-space:nowrap}
-tr.bad td{background:var(--coral-bg)}
-tr.bad td:first-child{box-shadow:inset 5px 0 0 var(--coral)}
-tr.bad .diff{color:var(--coral-ink);font-weight:700}
-.why{display:block;color:var(--slate);font-size:13.5px;margin-top:3px;max-width:52ch}
-tr.bad .why{color:#7A3326}
-.ok{color:var(--teal);font-weight:600}
-.sheet .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;font-size:15px}
-.sheet .foot b{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;color:var(--coral-ink)}
-.sheet .foot span{color:var(--slate);font-size:13px;align-self:center}
-
-/* mistakes */
-section{padding:84px 0}
 h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 16px;color:var(--deep)}
-.lead{font-size:19px;color:var(--slate);max-width:62ch;margin:0 0 40px}
-.mist{background:var(--mist)}
-.run h2{color:#fff;margin-bottom:10px}
-.wrong{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.wrong div{padding:18px 0;border-top:1px solid var(--line)}
-.wrong h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
-.wrong p{margin:0;color:var(--slate);font-size:16px}
-
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
-.how div{border-top:4px solid var(--deep);padding-top:18px}
-.how .n{font-size:15px;color:var(--teal);font-weight:600}
-.how h3{margin:2px 0 8px;font-size:22px;color:var(--deep)}
-.how p{margin:0;color:var(--slate)}
-.how code{font:500 14px/1 Inter,sans-serif;background:var(--mist);padding:2px 6px;border-radius:4px;color:var(--ink)}
-
-/* note from Karen */
-.note{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.note blockquote{margin:0;padding-left:24px;border-left:4px solid var(--coral);font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.35;letter-spacing:-.01em;color:var(--deep)}
-.note cite{display:block;margin:18px 0 0 28px;font:600 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
-.note cite span{display:block;font-weight:400;color:var(--slate)}
-.data{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:24px 24px 6px}
-.data h3{font-size:17px;margin:0 0 2px;color:var(--deep)}
-.data p{margin:0 0 18px;color:var(--slate);font-size:15.5px}
-
-/* faq */
-.faq{max-width:780px}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{margin:10px 0 0;color:var(--slate)}
-
-/* register */
-.reg{background:var(--deep);color:#fff}
-.reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:start}
-.reg h2{color:#fff}
-.reg .lead{color:#B9DCD5;margin-bottom:22px}
-.reg ul{margin:0;padding:0 0 0 20px;color:#DCEFEB}
-.reg li{margin:0 0 8px}
-form{background:var(--paper);color:var(--ink);border-radius:8px;padding:28px;display:grid;gap:16px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select{width:100%;min-width:0;font:inherit;font-weight:400;padding:11px 12px;border:1px solid #B8C8C5;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
-input:focus,select:focus{outline:3px solid var(--mint);outline-offset:0;border-color:var(--teal)}
-form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
-.yn{display:flex;flex-wrap:wrap;gap:6px 18px;min-height:46px;align-items:center}
-.yn label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:16px;cursor:pointer}
-.awards{display:grid;gap:10px}
-.awards label{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:16px;line-height:1.35;cursor:pointer}
-.awards input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--teal)}
-.awards details{border:0;padding:0}
-.awards summary{font-size:15px;font-weight:600;color:var(--teal);display:inline;justify-content:normal}
-.awards summary::after,.awards details[open] summary::after{content:none}
-.awards details .awards{margin-top:10px}
-.opt{font-weight:400;color:var(--slate)}
-.yn input{min-height:0;width:20px;height:20px;accent-color:var(--teal);margin:0}
-[hidden]{display:none!important}
-form .btn{background:var(--coral-ink);font-size:17px;padding:15px}
-form .btn:hover{background:#A8361F}
-form .hint{margin:-6px 0 0;font-size:14px;color:var(--slate)}
-form .alt{margin:0;font-size:14px;color:var(--slate)}
-#sent{margin:0;padding:12px 14px;border-radius:8px;background:#E3F5F1;color:var(--deep);font-size:15px}
 
 footer{padding:28px 0;color:var(--slate);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
-@media(max-width:900px){
-  .open .after,.note,.reg .wrap{grid-template-columns:1fr}
-  .open .go{text-align:left}
-  .wrong{grid-template-columns:1fr}
-  .how{grid-template-columns:1fr}
-}
 @media(max-width:400px){header .more{display:none}}
-@media(max-width:520px){.wrap{padding:0 20px}form .row{grid-template-columns:1fr}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}form{padding:20px}}
+@media(max-width:520px){.wrap{padding:0 20px}.word{font-size:28px}.slogan{font-size:13px;margin-top:2px}.logo{gap:10px}.logo svg{width:48px;height:48px}header .btn{padding:11px 16px;font-size:15px}}
 @media(max-width:350px){.logo svg{width:40px;height:40px}.word{font-size:24px}.slogan{font-size:11.5px}header .btn{padding:10px 12px}}
 .policy{padding:48px 0 64px}
 .policy .wrap{max-width:760px}
