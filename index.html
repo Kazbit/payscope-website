@@ -100,10 +100,10 @@ header .btn{padding:14px 24px;font-size:17px;white-space:nowrap}
 .flow .no{margin:14px 0 0;font-weight:600;color:var(--mint)}
 
 /* checks beyond the hourly rate */
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.more div{border-top:4px solid var(--coral);padding-top:18px}
-.more h3{margin:0 0 8px;font-size:22px;color:var(--deep)}
-.more p{margin:0;color:var(--slate)}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.extra div{border-top:4px solid var(--coral);padding-top:18px}
+.extra h3{margin:0 0 8px;font-size:22px;color:var(--deep)}
+.extra p{margin:0;color:var(--slate)}
 
 /* who it's for */
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
@@ -207,7 +207,7 @@ footer{padding:28px 0;color:var(--slate);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:900px){
-  .open .after,.note,.reg .wrap,.open .grid,.shots,.rewind .grid,.flow,.who,.more{grid-template-columns:1fr}
+  .open .after,.note,.reg .wrap,.open .grid,.shots,.rewind .grid,.flow,.who,.extra{grid-template-columns:1fr}
   .lens{max-width:520px}
   .open .go{text-align:left}
   .wrong{grid-template-columns:1fr}
@@ -289,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="mist" aria-labelledby="more-h"><div class="wrap">
   <h2 id="more-h">More than the hourly rate</h2>
   <p class="lead">The same pay run is also checked for super, allowances and leave owed to shift workers.</p>
-  <div class="more">
+  <div class="extra">
     <div><h3>Super</h3><p>The super guarantee on each person's pay, at the rate for each date, including Payday Super from 1 July 2026. Super on any underpaid pay is added. Upload your super report to see who was paid short.</p></div>
     <div><h3>Allowances</h3><p>Uniform, laundry and overtime meal allowances, and on-call and sleepover payments, checked against the award pay guide or your agreement. You choose whether you supply uniforms, pay the allowance or build it into the rate.</p></div>
     <div><h3>Shift workers</h3><p>Load a year of pay runs at once with Rewind, and PayScope flags staff who may count as shift workers and be owed an extra week of annual leave. The work pattern it uses stays in your browser, like everything else.</p></div>
