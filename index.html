@@ -313,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <h2 id="how-h">Use the export you already have</h2>
   <p class="lead">No new payroll system, and no change to how your team works.</p>
   <div class="how">
-    <div><span class="n">First</span><h3>Export</h3><p>Save the pay run or timesheet from your payroll system as Excel or CSV, for example <code>Timesheet_Export.xlsx</code>. Humanforce exports are read as they come.</p></div>
+    <div><span class="n">First</span><h3>Export</h3><p>Save the pay run or timesheet from your payroll system as Excel or CSV, for example <code>Timesheet_Export.xlsx</code>. PayScope is set up to read your system's export.</p></div>
     <div><span class="n">Then</span><h3>Check</h3><p>PayScope works out each shift under the award and under your agreement, and uses whichever is better for the employee.</p></div>
     <div><span class="n">Finally</span><h3>Fix</h3><p>Go through the findings by employee, with the amount and clause for each, and correct them in the next pay run.</p></div>
   </div>
@@ -340,7 +340,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="lead">Payroll and finance teams who want to know their pay runs are right before the money goes out.</p>
   <div class="who">
     <div class="ready"><h3>Aged care providers</h3><p>Ready now, with the Aged Care Award 2010, the Nurses Award 2020 and your enterprise agreement.</p></div>
-    <div class="ready"><h3>Humanforce users</h3><p>Pay exports and timesheets are read as they come, with no changes.</p></div>
+    <div class="ready"><h3>Any payroll system</h3><p>PayScope can be set up for your payroll system. Send a blank timesheet export, with the column headings and no staff details, and it will be set up to read your files.</p></div>
     <div><h3>Other industries</h3><p>Other awards can be set up. Tell me which one when you register.</p></div>
     <div><h3>Employers with an enterprise agreement</h3><p>Every shift is checked under the agreement and the award, side by side.</p></div>
   </div>
@@ -350,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <h2 id="faq-h">Questions</h2>
   <div class="faq">
     <details><summary>Does PayScope replace my payroll system?</summary><p>No. You keep paying staff the way you do now. PayScope checks the pay run your system produced and shows anything that looks wrong.</p></details>
-    <details><summary>Which payroll systems does it work with?</summary><p>Anything that exports to Excel or CSV. Humanforce timesheet exports are already set up, and other exports can be mapped.</p></details>
+    <details><summary>Which payroll systems does it work with?</summary><p>Any system that exports to Excel or CSV. Send a blank timesheet export, with just the column headings and no staff details, and PayScope will be set up to read your files.</p></details>
     <details><summary>Which awards does it cover?</summary><p>Aged care is ready first, with the Aged Care Award 2010 and the Nurses Award 2020. Other industries and awards can be set up too.</p></details>
     <details><summary>What if we have an enterprise agreement?</summary><p>PayScope checks the agreement and the award side by side. Where the award pays more for a shift, it uses the award, because the agreement can't pay less overall.</p></details>
     <details><summary>Can it check past pay runs?</summary><p>Yes. Rewind checks several pay files at once, each with the rates for its own dates, and adds up what's owed by person, with the super. It's built for the last 12 to 18 months for now.</p></details>
@@ -374,7 +374,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <label>Work email<input name="email" type="email" autocomplete="email" required></label>
     <label>Business<input name="business" autocomplete="organization" required></label>
     <div class="row">
-      <label>Payroll system (optional)<input name="system" placeholder="e.g. Humanforce"></label>
+      <label>Payroll system (optional)<input name="system" placeholder="The system you pay staff with"></label>
       <label>Staff paid each run<select name="staff"><option value="">Choose</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>
     </div>
     <fieldset><legend>Award <span class="opt">(tick all that apply)</span></legend><div class="awards">
